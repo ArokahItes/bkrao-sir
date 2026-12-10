@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123b70" />
+  <meta name="description" content="BAKonnection Consultants — Insurance and real estate services in Telangana. Scan, explore and send your enquiry on WhatsApp." />
+  <title>BAKonnection Consultants | Insurance & Real Estate</title>
+  <style>
+    :root {
+      --navy:#123b70; --blue:#1f5798; --green:#269b58; --ink:#17243a;
+      --muted:#65738a; --bg:#f3f6fb; --line:#e1e8f1; --white:#fff;
+      --shadow:0 16px 42px rgba(18,59,112,.11);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+    button,input,select,textarea { font:inherit; }
+    .wrap { width:min(1080px, calc(100% - 32px)); margin:auto; }
+    header { background:linear-gradient(125deg,#102f59,#1e5796); color:white; overflow:hidden; position:relative; }
+    header:after { content:""; position:absolute; width:360px;height:360px;border:50px solid rgba(255,255,255,.07);border-radius:50%;right:-120px;top:-180px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:22px 0; position:relative; z-index:1; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .mark { width:48px;height:48px;border-radius:14px;background:white;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px;letter-spacing:-2px;box-shadow:0 8px 22px #001b3c44; }
+    .brand-name { font-weight:850; letter-spacing:.3px; font-size:18px; }
+    .brand-sub { font-size:11px; opacity:.82; letter-spacing:1.5px; text-transform:uppercase; margin-top:3px; }
+    .phone { color:white;text-decoration:none;font-weight:700;font-size:14px; }
+    .hero { padding:48px 0 68px; position:relative; z-index:1; max-width:760px; }
+    .eyebrow { display:inline-block;background:#ffffff1c;border:1px solid #ffffff35;padding:7px 12px;border-radius:99px;font-size:12px;letter-spacing:1px;text-transform:uppercase; }
+    h1 { font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-1.8px;margin:20px 0 14px; }
+    .hero p { color:#e3ecf8;font-size:17px;line-height:1.65;max-width:610px;margin:0; }
+    .hero-actions { display:flex;gap:12px;flex-wrap:wrap;margin-top:26px; }
+    .btn { border:0;border-radius:12px;padding:13px 18px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-green { background:var(--green);color:white; }
+    .btn-light { background:white;color:var(--navy); }
+    main { padding:42px 0 64px; }
+    .section-head { text-align:center;margin:0 auto 26px;max-width:650px; }
+    .section-head .kicker { color:var(--green);font-size:12px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase; }
+    h2 { font-size:clamp(27px,4vw,36px);letter-spacing:-.8px;margin:8px 0; }
+    .section-head p { color:var(--muted);line-height:1.6;margin:0; }
+    .category-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:18px; }
+    .category { background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow);cursor:pointer;text-align:left;min-height:190px;transition:.2s;color:var(--ink); }
+    .category:hover,.category.active { border-color:var(--green);transform:translateY(-3px); }
+    .category-icon { width:50px;height:50px;border-radius:15px;background:#eaf3ff;color:var(--blue);display:grid;place-items:center;font-size:25px;margin-bottom:17px; }
+    .category h3 { margin:0 0 7px;font-size:21px; }
+    .category p { color:var(--muted);margin:0;line-height:1.5;font-size:14px; }
+    .services { display:none;margin-top:28px;background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow); }
+    .services.show { display:block; }
+    .services-top { display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px; }
+    .services-top h3 { margin:0;font-size:22px; }
+    .service-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
+    .service { border:1px solid var(--line);border-radius:13px;padding:15px;text-align:left;background:#fbfcfe;cursor:pointer;color:var(--ink);font-weight:700;min-height:76px; }
+    .service:hover,.service.selected { border-color:var(--green);background:#effaf3; }
+    .service small { display:block;color:var(--muted);font-weight:500;margin-top:5px; }
+    .form-panel { display:none;margin-top:24px;background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow); }
+    .form-panel.show { display:block; }
+    .form-panel h3 { margin:0 0 6px;font-size:22px; }
+    .form-panel .hint { margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.5; }
+    form { display:grid;grid-template-columns:repeat(2,1fr);gap:15px; }
+    .field { display:flex;flex-direction:column;gap:7px; }
+    .field.full { grid-column:1/-1; }
+    label { font-size:13px;font-weight:750; }
+    input,select,textarea { width:100%;border:1px solid #d5deea;border-radius:10px;padding:12px 13px;background:white;color:var(--ink);outline:none; }
+    input:focus,select:focus,textarea:focus { border-color:var(--blue);box-shadow:0 0 0 3px #1f579818; }
+    textarea { min-height:95px;resize:vertical; }
+    .consent { grid-column:1/-1;display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:12px;line-height:1.5; }
+    .consent input { width:auto;margin-top:2px; }
+    .submit-row { grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap; }
+    .submit-row .btn { min-width:220px; }
+    .note { font-size:12px;color:var(--muted);line-height:1.5; }
+    .contact { background:#eaf0f8;padding:28px 0; }
+    .contact-inner { display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap; }
+    .contact h2 { font-size:23px;margin:0 0 5px; }
+    .contact p { color:var(--muted);margin:0;font-size:14px;line-height:1.6; }
+    .contact a { color:var(--navy);font-weight:800;text-decoration:none; }
+    footer { background:#102f59;color:#dce7f5;padding:20px 0;font-size:12px; }
+    footer .wrap { display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap; }
+    .toast { display:none;margin-top:14px;padding:12px;border-radius:10px;background:#fff5df;color:#77520a;font-size:13px; }
+    @media(max-width:700px) {
+      .top { align-items:flex-start; }.phone { font-size:12px; }
+      .hero { padding:34px 0 48px; }.category-grid { grid-template-columns:1fr; }
+      .service-grid { grid-template-columns:repeat(2,1fr); }
+      form { grid-template-columns:1fr; }.field.full,.consent,.submit-row { grid-column:1; }
+      .services,.form-panel { padding:19px; }
+    }
+    @media(max-width:390px) { .service-grid { grid-template-columns:1fr; }.brand-name{font-size:16px;} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav class="top" aria-label="Main navigation">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">BA</div>
+          <div><div class="brand-name">BAKonnection Consultants</div><div class="brand-sub">Connect • Consult • Create • Wealth</div></div>
+        </div>
+        <a class="phone" href="tel:+917013680868">☎ +91 70136 80868</a>
+      </nav>
+      <div class="hero">
+        <span class="eyebrow">Your trusted service connection</span>
+        <h1>Find the right cover.<br>Find the right property.</h1>
+        <p>Explore insurance and real estate services from BAKonnection Consultants. Choose what you need and send your enquiry directly through WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="btn btn-green" href="#choose">Explore services <span aria-hidden="true">→</span></a>
+          <a class="btn btn-light" href="https://wa.me/917013680868" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="choose" class="wrap">
+    <div class="section-head">
+      <div class="kicker">Get started</div>
+      <h2>What service are you looking for?</h2>
+      <p>Select a category to see available services. Choose a service to open the enquiry form.</p>
+    </div>
+
+    <div class="category-grid">
+      <button class="category" type="button" data-category="insurance" aria-expanded="false">
+        <div class="category-icon" aria-hidden="true">🛡️</div>
+        <h3>Insurance Services</h3>
+        <p>Health, motor, stock, travel, life and other insurance enquiries.</p>
+      </button>
+      <button class="category" type="button" data-category="realestate" aria-expanded="false">
+        <div class="category-icon" aria-hidden="true">⌂</div>
+        <h3>Real Estate Services</h3>
+        <p>Open villa plots, HMDA plots, DTCP plots, farm plots and ready homes.</p>
+      </button>
+    </div>
+
+    <section class="services" id="services" aria-live="polite">
+      <div class="services-top"><h3 id="servicesTitle">Choose a service</h3><span class="note">Select one option</span></div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </section>
+
+    <section class="form-panel" id="enquiry">
+      <h3 id="formTitle">Send your enquiry</h3>
+      <p class="hint">Enter your details below. WhatsApp will open with your enquiry message ready. Please press <strong>Send</strong> in WhatsApp to deliver it to BAKonnection.</p>
+      <form id="enquiryForm">
+        <div class="field">
+          <label for="name">Full name *</label>
+          <input id="name" name="name" autocomplete="name" required maxlength="80" placeholder="Your full name" />
+        </div>
+        <div class="field">
+          <label for="mobile">Mobile number *</label>
+          <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" pattern="[0-9+() -]{10,15}" placeholder="Your contact number" />
+        </div>
+        <div class="field full">
+          <label for="address">City / Address *</label>
+          <input id="address" name="address" autocomplete="street-address" required maxlength="180" placeholder="Your city or area" />
+        </div>
+        <div class="field" id="budgetField">
+          <label for="budget" id="budgetLabel">Budget / Cover requirement</label>
+          <input id="budget" name="budget" maxlength="100" placeholder="Enter your requirement" />
+        </div>
+        <div class="field" id="typeField">
+          <label for="customerType">Customer type</label>
+          <select id="customerType" name="customerType">
+            <option value="">Please select</option>
+            <option>Individual</option><option>Family</option><option>Business</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="details">Additional details</label>
+          <textarea id="details" name="details" maxlength="1000" placeholder="Tell us more about what you need (optional)"></textarea>
+        </div>
+        <label class="consent"><input id="consent" type="checkbox" required /> <span>I agree that BAKonnection Consultants may contact me about this enquiry using the details I have provided.</span></label>
+        <div class="submit-row">
+          <button class="btn btn-green" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+          <span class="note">Your WhatsApp app or WhatsApp Web will open.</span>
+        </div>
+      </form>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+  </main>
+
+  <section class="contact">
+    <div class="wrap contact-inner">
+      <div><h2>BAKonnection Consultants</h2><p>Connect • Consult • Create • Wealth<br>For service enquiries, contact us directly.</p></div>
+      <div><p>Call / WhatsApp</p><a href="https://wa.me/917013680868" target="_blank" rel="noopener">+91 70136 80868</a><p style="margin-top:7px"><a href="mailto:koti8563@gmail.com">koti8563@gmail.com</a></p><p><a href="https://www.bakonnection.com" target="_blank" rel="noopener">www.bakonnection.com</a></p></div>
+    </div>
+  </section>
+  <footer><div class="wrap"><span>© <span id="year"></span> BAKonnection Consultants. All rights reserved.</span><span>Insurance and property enquiries</span></div></footer>
+
+  <script>
+    // Update this number if the client's WhatsApp destination changes.
+    const WHATSAPP_NUMBER = "917013680868";
+
+    const services = {
+      insurance: [
+        { name: "Health Insurance", note: "Individual / family health cover" },
+        { name: "Motor Insurance", note: "Vehicle insurance enquiry" },
+        { name: "Stock Insurance", note: "Business stock protection" },
+        { name: "Travel Insurance", note: "Domestic / international travel" },
+        { name: "Life Insurance", note: "Life cover enquiry" },
+        { name: "Cancer Policy", note: "Please confirm exact product details" }
+      ],
+      realestate: [
+        { name: "Open Villa Plots", note: "Open villa plot enquiry" },
+        { name: "HMDA Plots", note: "HMDA plot enquiry" },
+        { name: "DTCP Plots", note: "DTCP plot enquiry" },
+        { name: "Farm Plots", note: "Farm plot enquiry" },
+        { name: "Move-in-Ready Housing", note: "Ready-to-move home enquiry" }
+      ]
+    };
+
+    let activeCategory = "";
+    let selectedService = "";
+    const serviceSection = document.getElementById("services");
+    const formSection = document.getElementById("enquiry");
+    const serviceGrid = document.getElementById("serviceGrid");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll(".category").forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        selectedService = "";
+        document.querySelectorAll(".category").forEach(item => {
+          item.classList.toggle("active", item === button);
+          item.setAttribute("aria-expanded", String(item === button));
+        });
+        document.getElementById("servicesTitle").textContent =
+          activeCategory === "insurance" ? "Insurance Services" : "Real Estate Services";
+        serviceGrid.innerHTML = "";
+        services[activeCategory].forEach(item => {
+          const serviceButton = document.createElement("button");
+          serviceButton.type = "button";
+          serviceButton.className = "service";
+          serviceButton.innerHTML = `<span></span><small></small>`;
+          serviceButton.querySelector("span").textContent = item.name;
+          serviceButton.querySelector("small").textContent = item.note;
+          serviceButton.addEventListener("click", () => chooseService(item.name, serviceButton));
+          serviceGrid.appendChild(serviceButton);
+        });
+        serviceSection.classList.add("show");
+        formSection.classList.remove("show");
+        serviceSection.scrollIntoView({ behavior:"smooth", block:"start" });
+      });
+    });
+
+    function chooseService(name, button) {
+      selectedService = name;
+      document.querySelectorAll(".service").forEach(item => item.classList.toggle("selected", item === button));
+      document.getElementById("formTitle").textContent = `${name} Enquiry`;
+      document.getElementById("budgetLabel").textContent =
+        activeCategory === "realestate" ? "Approximate budget" : "Cover / policy requirement";
+      document.getElementById("budget").placeholder =
+        activeCategory === "realestate" ? "e.g. ₹30–50 lakhs (optional)" : "Tell us your cover requirement (optional)";
+      formSection.classList.add("show");
+      formSection.scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+
+    document.getElementById("enquiryForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!activeCategory || !selectedService) {
+        alert("Please select a category and service first.");
+        return;
+      }
+      const data = new FormData(event.currentTarget);
+      const categoryName = activeCategory === "insurance" ? "Insurance Services" : "Real Estate Services";
+      const lines = [
+        "Hello BAKonnection Consultants,",
+        "",
+        "I would like to enquire about your services.",
+        `Category: ${categoryName}`,
+        `Service: ${selectedService}`,
+        `Name: ${data.get("name").trim()}`,
+        `Mobile: ${data.get("mobile").trim()}`,
+        `City / Address: ${data.get("address").trim()}`,
+        data.get("budget").trim() ? `Budget / Requirement: ${data.get("budget").trim()}` : "",
+        data.get("customerType") ? `Customer type: ${data.get("customerType")}` : "",
+        data.get("details").trim() ? `Additional details: ${data.get("details").trim()}` : "",
+        "",
+        "Please contact me regarding this enquiry."
+      ].filter(Boolean);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      const opened = window.open(url, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        document.getElementById("toast").style.display = "block";
+        document.getElementById("toast").textContent = "Your browser blocked the new tab. Please allow pop-ups or open WhatsApp using the contact link above.";
+        window.location.href = url;
+      }
+    });
+  </script>
+</body>
+</html>
